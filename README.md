@@ -115,7 +115,7 @@ sudo apt install ros-jazzy-ros-gz ros-jazzy-cv-bridge ros-jazzy-xacro \
 ```bash
 mkdir -p ~/ros2_ws/src
 cd ~/ros2_ws/src
-git clone https://github.com/<username>/<nama-repo>.git vision_nav
+git clone https://github.com/marcellinuspasaribu385-design/vision_nav.git vision_nav
 cd ~/ros2_ws
 colcon build --packages-select vision_nav
 source install/setup.bash
@@ -181,4 +181,4 @@ Tambahkan screenshot atau video simulasi ke folder `docs/`, lalu tampilkan di si
 - Rencana: menambahkan planner Theta\* + APF, dan menjalankan `main.py` langsung dari file launch.
 
 ## 👤 Pembuat
-**kia** — zahkiatulyasmi00@gmail.com
+**Marcellinus Dionisius Pasaribu** — GitHub: [@marcellinuspasaribu385-design](https://github.com/marcellinuspasaribu385-design)
