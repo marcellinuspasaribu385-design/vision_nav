@@ -1,0 +1,131 @@
+<?xml version="1.0"?>
+<robot name="field" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  
+  <material name="green"><color rgba="0.3 0.8 0.3 1"/></material>
+  <material name="white"><color rgba="0.9 0.9 0.9 1"/></material>
+  <material name="blue"><color rgba="0.0 0.4 0.9 1"/></material>
+  <material name="red"><color rgba="1.0 0.0 0.0 1"/></material>
+  <material name="dark_green"><color rgba="0.0 1.0 0.0 1"/></material>
+  <material name="dark_blue"><color rgba="0.0 0.0 1.0 1"/></material>
+
+  <link name="field_base"/>
+
+  <link name="floor">
+    <visual>
+      <geometry><box size="6.0 6.0 0.0004"/></geometry>
+      <material name="green"/>
+    </visual>
+  </link>
+  <joint name="floor_joint" type="fixed">
+    <parent link="field_base"/><child link="floor"/>
+    <origin xyz="0 0 0.0002" rpy="0 0 0"/>
+  </joint>
+
+  <xacro:macro name="wall" params="name x y w h">
+    <link name="${name}">
+      <visual>
+        <geometry><box size="${w} ${h} 0.1"/></geometry>
+        <material name="white"/>
+      </visual>
+    </link>
+    <joint name="${name}_joint" type="fixed">
+      <parent link="field_base"/><child link="${name}"/>
+      <origin xyz="${x} ${y} 0.05" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:wall name="wall_left" x="-3.0" y="0" w="0.1" h="6.0"/>
+  <xacro:wall name="wall_right" x="3.0" y="0" w="0.1" h="6.0"/>
+  <xacro:wall name="wall_top" x="0" y="3.0" w="6.0" h="0.1"/>
+  <xacro:wall name="wall_bottom" x="0" y="-3.0" w="6.0" h="0.1"/>
+
+  <link name="start_finish">
+    <visual>
+      <geometry><cylinder radius="0.4" length="0.002"/></geometry>
+      <material name="blue"/>
+    </visual>
+  </link>
+  <joint name="start_joint" type="fixed">
+    <parent link="field_base"/><child link="start_finish"/>
+    <origin xyz="2.3 -2.1 0.001" rpy="0 0 0"/>
+  </joint>
+
+  <!-- BOLA BIRU FINISH (Diperbaiki sesuai SDF) -->
+  <xacro:macro name="finish_ball" params="name x y">
+    <link name="${name}">
+      <visual>
+        <geometry><sphere radius="0.03"/></geometry>
+        <material name="dark_blue"/>
+      </visual>
+    </link>
+    <joint name="${name}_joint" type="fixed">
+      <parent link="field_base"/><child link="${name}"/>
+      <origin xyz="${x} ${y} 0.05" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+  <xacro:finish_ball name="bb_f1" x="2.0" y="-1.8"/>
+  <xacro:finish_ball name="bb_f2" x="2.0" y="-2.1"/>
+  <xacro:finish_ball name="bb_f3" x="2.0" y="-2.4"/>
+
+  <link name="blue_obstacle">
+    <visual>
+      <geometry><box size="0.4 0.2 0.12"/></geometry>
+      <material name="dark_blue"/>
+    </visual>
+  </link>
+  <joint name="blue_obs_joint" type="fixed">
+    <parent link="field_base"/><child link="blue_obstacle"/>
+    <origin xyz="-2.0 -1.6 0.06" rpy="0 0 0"/>
+  </joint>
+
+  <link name="green_obstacle">
+    <visual>
+      <geometry><box size="0.3 0.16 0.12"/></geometry>
+      <material name="dark_green"/>
+    </visual>
+  </link>
+  <joint name="green_obs_joint" type="fixed">
+    <parent link="field_base"/><child link="green_obstacle"/>
+    <origin xyz="-1.0 -2.4 0.06" rpy="0 0 0"/>
+  </joint>
+
+  <xacro:macro name="buoy" params="name x y color">
+    <link name="${name}">
+      <visual>
+        <geometry><sphere radius="0.05"/></geometry>
+        <material name="${color}"/>
+      </visual>
+    </link>
+    <joint name="${name}_joint" type="fixed">
+      <parent link="field_base"/><child link="${name}"/>
+      <origin xyz="${x} ${y} 0.05" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:buoy name="g_top_1" x="-0.6" y="2.4" color="dark_green"/>
+  <xacro:buoy name="g_top_2" x="0.0" y="2.4" color="dark_green"/>
+  <xacro:buoy name="g_top_3" x="0.6" y="2.4" color="dark_green"/>
+  <xacro:buoy name="g_top_4" x="1.2" y="2.4" color="dark_green"/>
+  
+  <xacro:buoy name="r_top_1" x="-0.6" y="2.0" color="red"/>
+  <xacro:buoy name="r_top_2" x="0.0" y="2.0" color="red"/>
+  <xacro:buoy name="r_top_3" x="0.6" y="2.0" color="red"/>
+  <xacro:buoy name="r_top_4" x="1.2" y="2.0" color="red"/>
+
+  <xacro:buoy name="g_left_1" x="-2.6" y="-0.6" color="dark_green"/>
+  <xacro:buoy name="g_left_2" x="-2.6" y="0.2" color="dark_green"/>
+  <xacro:buoy name="g_left_3" x="-2.4" y="1.0" color="dark_green"/>
+
+  <xacro:buoy name="r_left_1" x="-2.2" y="-0.6" color="red"/>
+  <xacro:buoy name="r_left_2" x="-2.2" y="0.2" color="red"/>
+  <xacro:buoy name="r_left_3" x="-2.0" y="1.0" color="red"/>
+
+  <xacro:buoy name="r_right_1" x="2.6" y="-1.0" color="red"/>
+  <xacro:buoy name="r_right_2" x="2.4" y="0.0" color="red"/>
+  <xacro:buoy name="r_right_3" x="2.6" y="1.0" color="red"/>
+
+  <xacro:buoy name="g_right_1" x="2.2" y="-1.0" color="dark_green"/>
+  <xacro:buoy name="g_right_2" x="2.0" y="0.0" color="dark_green"/>
+  <xacro:buoy name="g_right_3" x="2.2" y="1.0" color="dark_green"/>
+
+</robot>

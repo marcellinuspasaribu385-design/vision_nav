@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="uas_ros" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  
+  <!-- Path mesh disesuaikan dengan foldermu -->
+  <xacro:property name="mesh_path" value="file://$(find vision_nav)/model/meshes/meshes/" />
+
+  <!-- ========================================== -->
+  <!-- KINEMATIK DASAR                            -->
+  <!-- ========================================== -->
+  <link name="base_footprint" />
+  
+  <joint name="base_footprint_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="base_footprint" />
+    <child link="base" />
+  </joint>
+
+  <link name="base">
+    <inertial>
+      <!-- Massa dan Inertia presisi dari SolidWorks (Jangan diganti 2.0) -->
+      <origin xyz="0.00520033514305912 -0.000128707959601523 0.0624303721662037" rpy="0 0 0" />
+      <mass value="0.824676378085937" />
+      <inertia ixx="0.0007519680360793" ixy="-3.38608634004892E-07" ixz="1.32890705055881E-07" iyy="0.000720788273138498" iyz="1.8242954710786E-07" izz="0.00137728978991363" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="${mesh_path}base.STL" />
+      </geometry>
+      <material name="dark_purple">
+        <color rgba="0.36 0.17 0.44 1.0" />
+      </material>
+    </visual>
+    <!-- Collision diubah jadi Box agar mesin fisika Gazebo stabil -->
+    <collision>
+      <origin xyz="0.01425 0 0.05557" rpy="0 0 0" />
+      <geometry>
+        <box size="0.1835 0.1284 0.08714" />
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ========================================== -->
+  <!-- RODA KANAN                                 -->
+  <!-- ========================================== -->
+  <link name="r_wheel">
+    <inertial>
+      <origin xyz="-4.13335166937062E-07 0.0096550753000656 1.07115778420763E-07" rpy="0 0 0" />
+      <mass value="0.0246778552519268" />
+      <inertia ixx="1.01416494401202E-05" ixy="-5.34978425799937E-11" ixz="5.24365453630904E-10" iyy="1.69692503612592E-05" iyz="3.40986028223864E-11" izz="1.01419373844507E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="${mesh_path}r_wheel.STL" />
+      </geometry>
+      <material name="wheel_carbon">
+        <color rgba="0.18 0.18 0.20 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0.0111 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.034" length="0.028" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="right" type="continuous">
+    <origin xyz="-0.051 -0.0856 0.032" rpy="0 0 0" />
+    <parent link="base" />
+    <child link="r_wheel" />
+    <axis xyz="0 1 0" />
+  </joint>
+
+  <!-- ========================================== -->
+  <!-- RODA KIRI                                  -->
+  <!-- ========================================== -->
+  <link name="l_wheel">
+    <inertial>
+      <origin xyz="4.12473964029464E-07 -0.00965507530006561 1.10385588746043E-07" rpy="0 0 0" />
+      <mass value="0.0246778552519269" />
+      <inertia ixx="1.01416577627347E-05" ixy="-5.32261409798379E-11" ixz="-5.26579825605574E-10" iyy="1.69692503612592E-05" iyz="-3.45211788916666E-11" izz="1.01419290618362E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="${mesh_path}l_wheel.STL" />
+      </geometry>
+      <material name="wheel_carbon">
+        <color rgba="0.18 0.18 0.20 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.0111 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.034" length="0.028" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="left" type="continuous">
+    <origin xyz="-0.051 0.0856 0.032" rpy="0 0 0" />
+    <parent link="base" />
+    <child link="l_wheel" />
+    <axis xyz="0 1 0" />
+  </joint>
+
+  <!-- ========================================== -->
+  <!-- IMU & KAMERA (Dipertahankan sesuai milikmu)-->
+  <!-- ========================================== -->
+  <link name="imu_link">
+    <inertial>
+      <origin xyz="-0.00406363043192991 0.000376659338362913 -0.0016867562159639" rpy="0 0 0" />
+      <mass value="0.00107502612099414" />
+      <inertia ixx="4.66267673516479E-08" ixy="-2.60381396101509E-12" ixz="-1.70011863959292E-14" iyy="3.73533571996132E-08" iyz="-1.77225547358327E-14" izz="8.34197004616928E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="${mesh_path}imu.STL" /></geometry>
+      <material name="imu_cyan"><color rgba="0.0 0.75 0.95 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="${mesh_path}imu.STL" /></geometry>
+    </collision>
+  </link>
+
+  <joint name="imu_joint" type="fixed">
+    <origin xyz="-0.00826 -0.00044 0.0391" rpy="0 0 0" />
+    <parent link="base" />
+    <child link="imu_link" />
+  </joint>
+
+  <link name="front_camera">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.005" />
+      <inertia ixx="1e-7" ixy="0" ixz="0" iyy="1e-7" iyz="0" izz="1e-7" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.012 0 0" rpy="0 0 0" />
+      <geometry><box size="0.024 0.035 0.024" /></geometry>
+      <material name="camera_black"><color rgba="0.08 0.08 0.08 1" /></material>
+    </visual>
+  </link>
+
+  <joint name="front_camera_joint" type="fixed">
+    <origin xyz="0.11 0 0.088" rpy="0 0.08 0" />
+    <parent link="base" />
+    <child link="front_camera" />
+  </joint>
+
+  <!-- ========================================== -->
+  <!-- CASTER WHEEL (Kunci Anti-Slip)             -->
+  <!-- ========================================== -->
+  <link name="caster">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.001" />
+      <inertia ixx="1e-8" ixy="0" ixz="0" iyy="1e-8" iyz="0" izz="1e-8" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><sphere radius="0.0075" /></geometry>
+    </collision>
+  </link>
+
+  <joint name="caster_joint" type="fixed">
+    <origin xyz="0.0625 0 0.0055" rpy="0 0 0" />
+    <parent link="base" />
+    <child link="caster" />
+  </joint>
+
+  <!-- ========================================== -->
+  <!-- GAZEBO PLUGINS (DiffDrive & Sensor)        -->
+  <!-- ========================================== -->
+  <gazebo>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>/joint_states</topic>
+    </plugin>
+
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>left</left_joint>
+      <right_joint>right</right_joint>
+      
+      <!-- JARAK RODA PRESISI DARI SOLIDWORKS -->
+      <wheel_separation>0.149</wheel_separation>
+      <wheel_radius>0.034</wheel_radius>
+      
+      <topic>/cmd_vel</topic>
+      <!-- <odom_topic>/odom</odom_topic>
+      <tf_topic>/tf</tf_topic> -->
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_footprint</child_frame_id>
+      <odom_publish_frequency>30</odom_publish_frequency>
+      
+      <!-- BATAS KECEPATAN -->
+      <max_linear_velocity>0.5</max_linear_velocity>
+      <min_linear_velocity>-0.5</min_linear_velocity>
+      <max_angular_velocity>1.0</max_angular_velocity>
+      <min_angular_velocity>-1.0</min_angular_velocity>
+      
+      <!-- Torsi dibatasi agar tidak slip -->
+      <max_wheel_torque>1.0</max_wheel_torque>
+      <max_wheel_acceleration>5.0</max_wheel_acceleration>
+    </plugin>
+  </gazebo>
+
+  <!-- Fisika Roda & Lantai -->
+  <gazebo reference="l_wheel">
+    <mu1>2.0</mu1>
+    <mu2>2.0</mu2>
+  </gazebo>
+  <gazebo reference="r_wheel">
+    <mu1>2.0</mu1>
+    <mu2>2.0</mu2>
+  </gazebo>
+  
+  <!-- Fisika Caster (Sangat licin agar tidak menghambat) -->
+  <gazebo reference="caster">
+    <mu1>0.01</mu1>
+    <mu2>0.01</mu2>
+  </gazebo>
+  
+  <!-- Cegah caster menyatu dengan bodi robot (menghindari gesekan aneh) -->
+  <gazebo reference="caster_joint">
+    <preserveFixedJoint>true</preserveFixedJoint>
+    <disableFixedJointLumping>true</disableFixedJointLumping>
+  </gazebo>
+
+  <!-- Sensor Kamera -->
+  <gazebo reference="front_camera">
+    <sensor name="front_camera_sensor" type="camera">
+      <always_on>true</always_on>
+      <update_rate>30</update_rate>
+      <visualize>true</visualize>
+      <topic>/camera/image_raw</topic>
+      <camera>
+        <horizontal_fov>1.35</horizontal_fov>
+        <image><width>640</width><height>480</height><format>R8G8B8</format></image>
+        <clip><near>0.02</near><far>20.0</far></clip>
+      </camera>
+    </sensor>
+  </gazebo>
+</robot>

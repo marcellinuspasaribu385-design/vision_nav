@@ -1,0 +1,297 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="field">
+
+    <!-- ===== PLUGIN SYSTEM (WAJIB) ===== -->
+    <plugin filename="gz-sim-physics-system"
+            name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system"
+            name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system"
+            name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system"
+            name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <!-- ===== KONFIGURASI PHYSICS (PENTING!) ===== -->
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+
+    <!-- CAHAYA & GROUND PLANE -->
+    <include>
+      <uri>/home/kia/.gazebo/models/sun</uri>
+    </include>
+    <include>
+      <uri>/home/kia/.gazebo/models/ground_plane</uri>
+    </include>
+
+    <!-- ========================================== -->
+    <!--  LAPANGAN 6 x 6 m (SKALA 1:5)              -->
+    <!--  SEMUA MODEL LANGSUNG DI BAWAH <world>     -->
+    <!--  (tidak di-nest di dalam model static)     -->
+    <!-- ========================================== -->
+
+    <!-- LANTAI LAPANGAN (6 x 6 m) - visual saja -->
+    <model name="lapangan_floor">
+      <static>true</static>
+      <pose>0 0 0.0002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box><size>6.0 6.0 0.0004</size></box>
+          </geometry>
+          <material>
+            <ambient>0.2 0.6 0.2 1</ambient>
+            <diffuse>0.3 0.8 0.3 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- START / FINISH AREA -->
+    <model name="start_finish_zone">
+      <static>true</static>
+      <pose>2.3 -2.1 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.4</radius>
+              <length>0.002</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.0 0.4 0.9 1</ambient>
+            <diffuse>0.0 0.5 1.0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ========================================== -->
+    <!-- BOLA BIRU - JALUR MENUJU FINISH            -->
+    <!-- 3 BARIS x 4 BOLA                           -->
+    <!-- ========================================== -->
+
+    <model name="buoy_blue_finish_1_2">
+      <static>true</static>
+      <pose>2.0 -1.8 0.05 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <sphere><radius>0.03</radius></sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <sphere><radius>0.03</radius></sphere>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.8 1</ambient>
+            <diffuse>0.0 0.0 1.0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="buoy_blue_finish_2_2">
+      <static>true</static>
+      <pose>2.0 -2.1 0.05 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <sphere><radius>0.03</radius></sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <sphere><radius>0.03</radius></sphere>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.8 1</ambient>
+            <diffuse>0.0 0.0 1.0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="buoy_blue_finish_3_2">
+      <static>true</static>
+      <pose>2.0 -2.4 0.05 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <sphere><radius>0.03</radius></sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <sphere><radius>0.03</radius></sphere>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.8 1</ambient>
+            <diffuse>0.0 0.0 1.0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ========================================== -->
+    <!-- OBSTACLES (dengan collision lengkap)       -->
+    <!-- ========================================== -->
+
+    <!-- Rintangan Biru -->
+    <model name="blue_obstacle">
+      <static>true</static>
+      <pose>-2.0 -1.6 0.06 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box><size>0.4 0.2 0.12</size></box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box><size>0.4 0.2 0.12</size></box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.0 0.8 1</ambient>
+            <diffuse>0.0 0.0 1.0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Rintangan Hijau -->
+    <model name="green_obstacle">
+      <static>true</static>
+      <pose>-1.0 -2.4 0.06 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box><size>0.3 0.16 0.12</size></box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box><size>0.3 0.16 0.12</size></box>
+          </geometry>
+          <material>
+            <ambient>0.0 0.8 0.0 1</ambient>
+            <diffuse>0.0 1.0 0.0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ========================================== -->
+    <!-- MARKER LINTASAN (dengan collision)         -->
+    <!-- ========================================== -->
+
+    <!-- Area Atas -->
+    <model name="buoy_green_top_1"><static>true</static><pose>-0.6 2.4 0.05 0 0 0</pose><link name="l"><collision name="c"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision><visual name="v"><geometry><sphere><radius>0.05</radius></sphere></geometry><material><ambient>0 0.8 0 1</ambient><diffuse>0 1 0 1</diffuse></material></visual></link></model>
+    <model name="buoy_green_top_2"><static>true</static><pose>0 2.4 0.05 0 0 0</pose><link name="l"><collision name="c"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision><visual name="v"><geometry><sphere><radius>0.05</radius></sphere></geometry><material><ambient>0 0.8 0 1</ambient><diffuse>0 1 0 1</diffuse></material></visual></link></model>
+    <model name="buoy_green_top_3"><static>true</static><pose>0.6 2.4 0.05 0 0 0</pose><link name="l"><collision name="c"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision><visual name="v"><geometry><sphere><radius>0.05</radius></sphere></geometry><material><ambient>0 0.8 0 1</ambient><diffuse>0 1 0 1</diffuse></material></visual></link></model>
+    <model name="buoy_green_top_4"><static>true</static><pose>1.2 2.4 0.05 0 0 0</pose><link name="l"><collision name="c"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision><visual name="v"><geometry><sphere><radius>0.05</radius></sphere></geometry><material><ambient>0 0.8 0 1</ambient><diffuse>0 1 0 1</diffuse></material></visual></link></model>
+
+    <model name="buoy_red_top_1"><static>true</static><pose>-0.6 2.0 0.05 0 0 0</pose><link name="l"><collision name="c"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision><visual name="v"><geometry><sphere><radius>0.05</radius></sphere></geometry><material><ambient>0.8 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material></visual></link></model>
+    <model name="buoy_red_top_2"><static>true</static><pose>0 2.0 0.05 0 0 0</pose><link name="l"><collision name="c"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision><visual name="v"><geometry><sphere><radius>0.05</radius></sphere></geometry><material><ambient>0.8 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material></visual></link></model>
+    <model name="buoy_red_top_3"><static>true</static><pose>0.6 2.0 0.05 0 0 0</pose><link name="l"><collision name="c"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision><visual name="v"><geometry><sphere><radius>0.05</radius></sphere></geometry><material><ambient>0.8 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material></visual></link></model>
+    <model name="buoy_red_top_4"><static>true</static><pose>1.2 2.0 0.05 0 0 0</pose><link name="l"><collision name="c"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision><visual name="v"><geometry><sphere><radius>0.05</radius></sphere></geometry><material><ambient>0.8 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material></visual></link></model>
+
+    <!-- Area Kiri -->
+    <model name="buoy_green_left_1"><static>true</static><pose>-2.6 -0.6 0.05 0 0 0</pose><link name="l"><collision name="c"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision><visual name="v"><geometry><sphere><radius>0.05</radius></sphere></geometry><material><ambient>0 0.8 0 1</ambient><diffuse>0 1 0 1</diffuse></material></visual></link></model>
+    <model name="buoy_green_left_2"><static>true</static><pose>-2.6 0.2 0.05 0 0 0</pose><link name="l"><collision name="c"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision><visual name="v"><geometry><sphere><radius>0.05</radius></sphere></geometry><material><ambient>0 0.8 0 1</ambient><diffuse>0 1 0 1</diffuse></material></visual></link></model>
+    <model name="buoy_green_left_3"><static>true</static><pose>-2.4 1.0 0.05 0 0 0</pose><link name="l"><collision name="c"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision><visual name="v"><geometry><sphere><radius>0.05</radius></sphere></geometry><material><ambient>0 0.8 0 1</ambient><diffuse>0 1 0 1</diffuse></material></visual></link></model>
+
+    <model name="buoy_red_left_1"><static>true</static><pose>-2.2 -0.6 0.05 0 0 0</pose><link name="l"><collision name="c"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision><visual name="v"><geometry><sphere><radius>0.05</radius></sphere></geometry><material><ambient>0.8 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material></visual></link></model>
+    <model name="buoy_red_left_2"><static>true</static><pose>-2.2 0.2 0.05 0 0 0</pose><link name="l"><collision name="c"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision><visual name="v"><geometry><sphere><radius>0.05</radius></sphere></geometry><material><ambient>0.8 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material></visual></link></model>
+    <model name="buoy_red_left_3"><static>true</static><pose>-2.0 1.0 0.05 0 0 0</pose><link name="l"><collision name="c"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision><visual name="v"><geometry><sphere><radius>0.05</radius></sphere></geometry><material><ambient>0.8 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material></visual></link></model>
+
+    <!-- Area Kanan -->
+    <model name="buoy_red_right_1"><static>true</static><pose>2.6 -1.0 0.05 0 0 0</pose><link name="l"><collision name="c"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision><visual name="v"><geometry><sphere><radius>0.05</radius></sphere></geometry><material><ambient>0.8 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material></visual></link></model>
+    <model name="buoy_red_right_2"><static>true</static><pose>2.4 0 0.05 0 0 0</pose><link name="l"><collision name="c"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision><visual name="v"><geometry><sphere><radius>0.05</radius></sphere></geometry><material><ambient>0.8 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material></visual></link></model>
+    <model name="buoy_red_right_3"><static>true</static><pose>2.6 1.0 0.05 0 0 0</pose><link name="l"><collision name="c"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision><visual name="v"><geometry><sphere><radius>0.05</radius></sphere></geometry><material><ambient>0.8 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material></visual></link></model>
+
+    <model name="buoy_green_right_1"><static>true</static><pose>2.2 -1.0 0.05 0 0 0</pose><link name="l"><collision name="c"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision><visual name="v"><geometry><sphere><radius>0.05</radius></sphere></geometry><material><ambient>0 0.8 0 1</ambient><diffuse>0 1 0 1</diffuse></material></visual></link></model>
+    <model name="buoy_green_right_2"><static>true</static><pose>2.0 0 0.05 0 0 0</pose><link name="l"><collision name="c"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision><visual name="v"><geometry><sphere><radius>0.05</radius></sphere></geometry><material><ambient>0 0.8 0 1</ambient><diffuse>0 1 0 1</diffuse></material></visual></link></model>
+    <model name="buoy_green_right_3"><static>true</static><pose>2.2 1.0 0.05 0 0 0</pose><link name="l"><collision name="c"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision><visual name="v"><geometry><sphere><radius>0.05</radius></sphere></geometry><material><ambient>0 0.8 0 1</ambient><diffuse>0 1 0 1</diffuse></material></visual></link></model>
+
+    <!-- ========================================== -->
+    <!-- DINDING PEMBATAS (dipertebal 0.1 m)        -->
+    <!-- ========================================== -->
+
+    <model name="wall_left">
+      <static>true</static>
+      <pose>-3.0 0 0.05 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.1 6.0 0.1</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.1 6.0 0.1</size></box></geometry>
+          <material>
+            <ambient>0.9 0.9 0.9 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_right">
+      <static>true</static>
+      <pose>3.0 0 0.05 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.1 6.0 0.1</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.1 6.0 0.1</size></box></geometry>
+          <material>
+            <ambient>0.9 0.9 0.9 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_bottom">
+      <static>true</static>
+      <pose>0 -3.0 0.05 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>6.0 0.1 0.1</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>6.0 0.1 0.1</size></box></geometry>
+          <material>
+            <ambient>0.9 0.9 0.9 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_top">
+      <static>true</static>
+      <pose>0 3.0 0.05 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>6.0 0.1 0.1</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>6.0 0.1 0.1</size></box></geometry>
+          <material>
+            <ambient>0.9 0.9 0.9 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>

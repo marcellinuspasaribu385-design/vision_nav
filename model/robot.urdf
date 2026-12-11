@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="asv">
+  <link name="base_footprint" />
+  <joint name="base_footprint_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="base_footprint" />
+    <child link="base" />
+  </joint>
+  <link
+    name="base">
+    <inertial>
+      <origin
+        xyz="0.00520033514305912 -0.000128707959601523 0.0624303721662037"
+        rpy="0 0 0" />
+      <mass
+        value="0.824676378085937" />
+      <inertia
+        ixx="0.0007519680360793"
+        ixy="-3.38608634004892E-07"
+        ixz="1.32890705055881E-07"
+        iyy="0.000720788273138498"
+        iyz="1.8242954710786E-07"
+        izz="0.00137728978991363" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://vision_nav/meshes/meshes/base.STL" />
+      </geometry>
+      <material
+        name="asv_orange">
+        <color
+          rgba="0.98 0.40 0.05 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0.01425 0 0.05557"
+        rpy="0 0 0" />
+      <geometry>
+        <box size="0.1835 0.1284 0.08714" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="r_wheel">
+    <inertial>
+      <origin
+        xyz="-4.13335166937062E-07 0.0096550753000656 1.07115778420763E-07"
+        rpy="0 0 0" />
+      <mass
+        value="0.0246778552519268" />
+      <inertia
+        ixx="1.01416494401202E-05"
+        ixy="-5.34978425799937E-11"
+        ixz="5.24365453630904E-10"
+        iyy="1.69692503612592E-05"
+        iyz="3.40986028223864E-11"
+        izz="1.01419373844507E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://vision_nav/meshes/meshes/r_wheel.STL" />
+      </geometry>
+      <material
+        name="wheel_carbon">
+        <color
+          rgba="0.18 0.18 0.20 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0.0111 0"
+        rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.034" length="0.028" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right"
+    type="continuous">
+    <origin
+      xyz="-0.0510000000000004 -0.0856000000000001 0.0320000000000001"
+      rpy="0 0 0" />
+    <parent
+      link="base" />
+    <child
+      link="r_wheel" />
+    <axis
+      xyz="0 1 0" />
+  </joint>
+  <link
+    name="l_wheel">
+    <inertial>
+      <origin
+        xyz="4.12473964029464E-07 -0.00965507530006561 1.10385588746043E-07"
+        rpy="0 0 0" />
+      <mass
+        value="0.0246778552519269" />
+      <inertia
+        ixx="1.01416577627347E-05"
+        ixy="-5.32261409798379E-11"
+        ixz="-5.26579825605574E-10"
+        iyy="1.69692503612592E-05"
+        iyz="-3.45211788916666E-11"
+        izz="1.01419290618362E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://vision_nav/meshes/meshes/l_wheel.STL" />
+      </geometry>
+      <material
+        name="wheel_carbon">
+        <color
+          rgba="0.18 0.18 0.20 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 -0.0111 0"
+        rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.034" length="0.028" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left"
+    type="continuous">
+    <origin
+      xyz="-0.0509999999999998 0.0855999999999999 0.0320000000000001"
+      rpy="0 0 0" />
+    <parent
+      link="base" />
+    <child
+      link="l_wheel" />
+    <axis
+      xyz="0 1 0" />
+  </joint>
+  <link
+    name="imu">
+    <inertial>
+      <origin
+        xyz="-0.00406363043192991 0.000376659338362913 -0.0016867562159639"
+        rpy="0 0 0" />
+      <mass
+        value="0.00107502612099414" />
+      <inertia
+        ixx="4.66267673516479E-08"
+        ixy="-2.60381396101509E-12"
+        ixz="-1.70011863959292E-14"
+        iyy="3.73533571996132E-08"
+        iyz="-1.77225547358327E-14"
+        izz="8.34197004616928E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://vision_nav/meshes/meshes/imu.STL" />
+      </geometry>
+      <material
+        name="imu_cyan">
+        <color
+          rgba="0.0 0.75 0.95 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://vision_nav/meshes/meshes/imu.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="imu_"
+    type="fixed">
+    <origin
+      xyz="-0.00826102603417041 -0.000442406185289176 0.0390999999999995"
+      rpy="0 0 0" />
+    <parent
+      link="base" />
+    <child
+      link="imu" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <!-- Free wheel / caster 15 mm. Di CAD ikut di base.STL (titik terendah x=0.056..0.069, y=0),
+       tetapi tidak punya collision, jadi di Gazebo robot bertumpu pada tepi depan box base. -->
+  <link name="caster">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.001" />
+      <inertia ixx="1e-8" ixy="0" ixz="0" iyy="1e-8" iyz="0" izz="1e-8" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><sphere radius="0.0075" /></geometry>
+    </collision>
+  </link>
+  <!-- dasar bola = z -0.002 (sama dengan dasar roda: 0.032 - 0.034) -->
+  <joint name="caster_joint" type="fixed">
+    <origin xyz="0.0625 0 0.0055" rpy="0 0 0" />
+    <parent link="base" />
+    <child link="caster" />
+  </joint>
+
+  <link name="front_camera">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.005" />
+      <inertia ixx="1e-7" ixy="0" ixz="0" iyy="1e-7" iyz="0" izz="1e-7" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.012 0 0" rpy="0 0 0" />
+      <geometry><box size="0.024 0.035 0.024" /></geometry>
+      <material name="camera_black"><color rgba="0.08 0.08 0.08 1" /></material>
+    </visual>
+  </link>
+  <joint name="front_camera_joint" type="fixed">
+    <origin xyz="0.105 0 0.11" rpy="0 0.08 0" />
+    <parent link="base" />
+    <child link="front_camera" />
+  </joint>
+  <gazebo>
+    <plugin filename="ignition-gazebo-joint-state-publisher-system"
+      name="ignition::gazebo::systems::JointStatePublisher" />
+    <plugin filename="ignition-gazebo-diff-drive-system"
+      name="ignition::gazebo::systems::DiffDrive">
+      <left_joint>left</left_joint>
+      <right_joint>right</right_joint>
+      <wheel_separation>0.149</wheel_separation>
+      <wheel_radius>0.034</wheel_radius>
+      <topic>/cmd_vel</topic>
+      <odom_topic>/odom</odom_topic>
+      <tf_topic>/tf</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_footprint</child_frame_id>
+      <odom_publish_frequency>30</odom_publish_frequency>
+      <max_linear_velocity>0.5</max_linear_velocity>
+      <min_linear_velocity>-0.5</min_linear_velocity>
+      <max_angular_velocity>1.0</max_angular_velocity>
+      <min_angular_velocity>-1.0</min_angular_velocity>
+    </plugin>
+  </gazebo>
+  <!-- gesekan roda penggerak kuat agar tidak selip di air/ground -->
+  <gazebo reference="l_wheel">
+    <mu1>2.0</mu1>
+    <mu2>2.0</mu2>
+  </gazebo>
+  <gazebo reference="r_wheel">
+    <mu1>2.0</mu1>
+    <mu2>2.0</mu2>
+  </gazebo>
+  <!-- gesekan caster ~0 (bola yang menggelinding); joint dipertahankan agar tidak di-lump & friksi tetap terpasang -->
+  <gazebo reference="caster">
+    <mu1>0.01</mu1>
+    <mu2>0.01</mu2>
+  </gazebo>
+  <gazebo reference="caster_joint">
+    <preserveFixedJoint>true</preserveFixedJoint>
+    <disableFixedJointLumping>true</disableFixedJointLumping>
+  </gazebo>
+  <gazebo reference="front_camera">
+    <sensor name="front_camera_sensor" type="camera">
+      <always_on>true</always_on>
+      <update_rate>30</update_rate>
+      <visualize>true</visualize>
+      <topic>/camera/image_raw</topic>
+      <camera>
+        <horizontal_fov>1.35</horizontal_fov>
+        <image><width>640</width><height>480</height><format>R8G8B8</format></image>
+        <clip><near>0.02</near><far>20.0</far></clip>
+      </camera>
+    </sensor>
+  </gazebo>
+</robot>
